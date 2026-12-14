@@ -39,3 +39,16 @@ minimumReleaseAgeExclude:
   - "@vercel/vc-native-linux-arm64@59.11.2"
   - "@vercel/vc-native-linux-x64@59.11.2"
   - vercel@59.11.2
+  - lefthook-android-arm64@2.3.3
+  - lefthook-darwin-arm64@2.3.3
+  - lefthook-darwin-x64@2.3.3
+  - lefthook-freebsd-arm64@2.3.3
+  - lefthook-freebsd-x64@2.3.3
+  - lefthook-linux-arm64@2.3.3
+  - lefthook-linux-x64@2.3.3
+  - lefthook-openbsd-arm64@2.3.3
+  - lefthook-openbsd-x64@2.3.3
+  - lefthook-windows-arm64@2.3.3
+  - lefthook-windows-x64@2.3.3
+  - lefthook@2.3.3
+  - vite@8.4.3

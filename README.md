@@ -51,7 +51,6 @@ via Lefthook on every commit and executed in parallel within GitHub Actions.
 | :-------------------- | :--------------------- | :--------------------------------------------------------------------------------------- |
 | **Biome**             | Primary Code Quality   | Lints, formats, and executes built-in a11y checks across the codebase.                   |
 | **Package JSON Lint** | Configuration Security | Scans manifest files for security anti-patterns and metadata consistency.                |
-| **License Checker**   | Legal Compliance       | Validates that all production dependencies comply with an approved license allow-list.   |
 | **Markdownlint-cli2** | Content Integrity      | Enforces structural consistency and style rules on all technical documentation.          |
 | **Security Audits**   | Vulnerability Scanning | Utilizes pnpm audit and Depcheck to monitor dependency health and known vulnerabilities. |
 
@@ -61,12 +60,12 @@ via Lefthook on every commit and executed in parallel within GitHub Actions.
 
 Manage dependencies and local execution using pnpm.
 
-| Command           | Action                                                     |
-| :---------------- | :--------------------------------------------------------- |
-| `pnpm run dev`    | Start the local development server at `localhost:4321`.    |
-| `pnpm run check`  | Execute formatting and linting across the project.         |
-| `pnpm run ci:all` | Run the full QA pipeline (Audit, Depcheck, License Check). |
-| `pnpm run build`  | Compile the production-ready site for deployment.          |
+| Command           | Action                                                  |
+| :---------------- | :------------------------------------------------------ |
+| `pnpm run dev`    | Start the local development server at `localhost:4321`. |
+| `pnpm run check`  | Execute formatting and linting across the project.      |
+| `pnpm run ci:all` | Run the full QA pipeline (Audit, Depcheck).             |
+| `pnpm run build`  | Compile the production-ready site for deployment.       |
 
 ---
 
