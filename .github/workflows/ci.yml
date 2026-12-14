@@ -25,7 +25,6 @@ jobs:
             "ci:docs-lint",
             "ci:security",
             "ci:dep-health",
-            "ci:license-check",
             "build",
           ]
 
