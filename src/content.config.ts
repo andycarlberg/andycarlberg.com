@@ -52,6 +52,32 @@ const postsCollection = defineCollection({
     }),
 });
 
+const projectsCollection = defineCollection({
+  loader: glob({
+    base: "./src/content/projects",
+    pattern: "**/*.{md,mdx}",
+  }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      description: z.string(),
+      role: z.string(),
+      stewardship: z.string(),
+      status: z.enum(["active", "external-oss", "in-progress", "archived"]),
+      icon: z.string().optional(),
+      logo: image().optional(),
+      image: image().optional(),
+      imageAlt: z.string().optional(),
+      order: z.number(),
+      stack: z.array(z.string()),
+      repoUrl: z.string().url(),
+      liveUrl: z.string().url().optional(),
+      relatedPosts: z.array(z.string()).optional(),
+      draft: z.boolean().default(false),
+    }),
+});
+
 export const collections = {
   posts: postsCollection,
+  projects: projectsCollection,
 };

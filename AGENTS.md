@@ -11,6 +11,7 @@
 ## Architecture & Conventions
 
 - Published posts live in `src/content/posts/*.{md,mdx}`; drafts are symlinked to `src/content/drafts`.
+- Project case notes live in `src/content/projects/*.{md,mdx}` and render at `/projects` and `/projects/[slug]`.
 - In `DEV` mode, `posts` loads both `posts` and `drafts`. Production builds only load `posts`.
 - Promoting a draft validates frontmatter, stamps `publishDate`, and stages the file in git.
 - Styling: Tailwind CSS v4 configured in `src/styles/` (`@theme`); no `tailwind.config.js`.
@@ -22,10 +23,15 @@
 Enforced on pre-commit and commit-msg hooks via Lefthook and Commitlint:
 
 - Format: `type(scope): message` (header <= 100 chars, body lines <= 100 chars).
-- Required scopes: `home`, `posts`, `about`, `contact`, `deps`, `config`, `layout`, `assets`.
+- Required scopes: `home`, `posts`, `projects`, `about`, `contact`, `deps`, `config`, `layout`, `assets`.
 
 ## Content & Voice Standards
 
+- **Authorial Provenance:** All substantive long-form prose on the site (posts, project case notes,
+  essays) must be authored directly by Andy. Never use a reverse-centaur workflow (no ghostwriting
+  or expanding outlines into full prose paragraphs for cleanup). Agents may write UI microcopy,
+  brief card summaries, frontmatter/metadata, or lorem ipsum scaffolding, and serve as structural or
+  adversarial editors on user-written drafts.
 - **Voice & Tone:** Senior engineering leader / systems architect. Capable yet grounded—written at
   a high intellectual level with common, accessible vocabulary, never dense, stuffy, or overly
   academic.

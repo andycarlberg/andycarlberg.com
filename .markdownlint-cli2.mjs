@@ -64,6 +64,7 @@ export default {
     // MD044: Enforce specific capitalization/spelling for words
     MD044: {
       names: ["HTML", "CSS", "JavaScript", "TypeScript", "JSON"],
+      code_blocks: false,
     },
   },
 

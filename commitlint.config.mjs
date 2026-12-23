@@ -30,6 +30,7 @@ export default {
       [
         "home", // Changes specific to homepage
         "posts", // Changes specific to blog post content or layout
+        "projects", // Changes specific to the Projects section or project case notes
         "about", // Changes specific to the About page/component
         "contact", // Changes specific to the Contact form/component
         "deps", // Updating or managing dependencies (e.g., pnpm updates)
