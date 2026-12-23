@@ -3,12 +3,17 @@ import { Image } from "astro:assets";
 import { Icon } from "astro-icon/components";
 import homepageImage from "../assets/homepage.jpg";
 import PostCard from "../components/PostCard.astro";
+import ProjectCard from "../components/ProjectCard.astro";
 import Layout from "../layouts/Layout.astro";
 import { getLatestPosts } from "../utils/posts";
+import { getSortedProjects } from "../utils/projects";
 
 export const prerender = true;
 
-const latestPosts = await getLatestPosts(5);
+const [latestPosts, projects] = await Promise.all([
+  getLatestPosts(5),
+  getSortedProjects(),
+]);
 
 const GRID_LAYOUTS: ("featured" | "wide" | "narrow" | "standard")[] = [
   "featured",
@@ -117,6 +122,29 @@ const description =
             </p>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  {/* Selected Projects Section */}
+  <section class="py-24 px-6 border-b border-outline-variant">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col lg:flex-row justify-between items-start mb-16 gap-6">
+        <div>
+          <h2 class="font-display text-4xl md:text-5xl font-extrabold tracking-tight text-on-background mb-4 mt-0">Selected Projects</h2>
+          <p class="font-sans text-lg text-on-surface-variant m-0">Open-source tooling and personal software built to test architectural ideas in practice.</p>
+        </div>
+        <a class="text-primary font-bold hover:underline flex items-center gap-2 group px-6 py-2 border border-outline-variant rounded-full hover:bg-surface-variant transition-all" href="/projects">
+          View All Projects <Icon name="lucide:arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        {
+          projects.slice(0, 3).map((project) => (
+            <ProjectCard {project} variant="compact" />
+          ))
+        }
       </div>
     </div>
   </section>

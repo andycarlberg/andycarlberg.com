@@ -1,0 +1,59 @@
+---
+title: "composer-darn"
+description: "A Composer plugin that automates fetching, cataloging, and normalizing patches in PHP projects from GitHub PRs, Drupal.org issues, or direct URLs."
+role: "Primary Original Author"
+stewardship: "Bounteous OSS"
+status: "external-oss"
+icon: "lucide:wrench"
+logo: "../../assets/projects/composer-darn-logo.svg"
+order: 3
+stack:
+  - "PHP"
+  - "Composer"
+  - "Drupal"
+repoUrl: "https://github.com/Bounteous-Inc/composer-darn"
+---
+
+`composer-darn` is a small Composer plugin designed to help developers maintain clean patch hygiene
+in their PHP/Composer projects. It automates fetching, registering, and maintaining patches in the
+`composer.json` file. It's intended to be used alongside
+[`cweagans/composer-patches`](https://github.com/cweagans/composer-patches).
+
+Darn accepts a URL to common patch sources (e.g. GitHub pull requests, Drupal.org issues), downloads
+the patch locally with a deterministic filename under `patches/`, and pulls cataloging information
+like issue numbers, short descriptions, `issue-tracker-url` fields, and optional internal ticket
+references into `composer.json`. It automatically fills in the metadata supported by
+`composer-patches` (and can retroactively normalize existing entries via `darn:fix`) to support
+long-term patch management.
+
+## Automating Patch Hygiene
+
+This package came out of my own patch management principles. I was working on a client project where
+a patch was causing some install/build issues in the CI pipeline. One of the developers on the
+project was struggling to identify and debug the issue and requested help. I was able to find the
+information but realized that patch hygiene wasn't really a consideration for most developers. You
+apply the patch and the bug is gone - what more do you need? This loses sight of the long-term
+maintenance on the project.
+
+I collected my principles and realized it was a significant amount of metadata. Although
+`composer-patches` supported it, it all had to be pulled and organized manually. Most of the
+metadata can be easily accessed over APIs for the sources common in our projects making it ripe for
+automation. Agentic development was becoming a significant initiative at Bounteous and I chose this
+as a nice, small, self-contained project on which to learn the basics.
+
+## Architecture and Early Agentic Development
+
+The project is defined as a Composer plugin, extending outside the Drupal ecosystem since the
+problem space covers any significant PHP project. It provides a set of Composer commands to extend
+the `composer` CLI tool and provide the additional functionality. As each use-case was identified,
+I defined a sub-command under `darn`, the general shape of the architecture and how I expected the
+command to operate - what I consider to be typical of the direction provided by an architect. Claude
+would create a plan, I would review it to check it made sense, I would allow the agent to write the
+code, and then I would review the changes.
+
+During this development loop, I established the initial baseline lessons I have carried forward into
+agentic development. I treated the agent as a junior developer - or even an intern or apprentice. I
+wanted to know what it was going to do before it changed anything and then I checked the work. My
+personal preference for strict, thorough static analysis and automated testing (PHPStan, Pint, Pest)
+became invaluable in agentic development to keep the agent in line and enforce good programming
+patterns as potentially large amounts of code are generated.

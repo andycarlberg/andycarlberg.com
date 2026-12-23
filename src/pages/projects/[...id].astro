@@ -1,0 +1,214 @@
+---
+import { Image } from "astro:assets";
+import { render } from "astro:content";
+import { Icon } from "astro-icon/components";
+import Prose from "../../components/Prose.astro";
+import Layout from "../../layouts/Layout.astro";
+import type { StructuredData } from "../../types/schema.ts";
+import { getSortedPosts } from "../../utils/posts";
+import { getSortedProjects, STATUS_LABELS } from "../../utils/projects";
+
+export const prerender = true;
+
+export async function getStaticPaths() {
+  const projects = await getSortedProjects();
+  return projects.map((project) => ({
+    params: { id: project.id },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+
+const {
+  title,
+  description,
+  role,
+  stewardship,
+  status,
+  logo,
+  image,
+  imageAlt,
+  stack,
+  repoUrl,
+  liveUrl,
+  relatedPosts,
+} = project.data;
+
+const statusLabel = STATUS_LABELS[status];
+
+const matchedPosts =
+  relatedPosts && relatedPosts.length > 0
+    ? (await getSortedPosts()).filter((post) => relatedPosts.includes(post.id))
+    : [];
+
+const siteBaseUrl = Astro.site;
+const canonicalUrl = new URL(`/projects/${project.id}/`, siteBaseUrl);
+
+const projectSchema: StructuredData = liveUrl
+  ? {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      name: title,
+      description,
+      url: liveUrl,
+      sameAs: repoUrl,
+      author: {
+        "@type": "Person",
+        name: "Andy Carlberg",
+      },
+    }
+  : {
+      "@context": "https://schema.org",
+      "@type": "SoftwareSourceCode",
+      name: title,
+      description,
+      codeRepository: repoUrl,
+      url: canonicalUrl.href,
+      author: {
+        "@type": "Person",
+        name: "Andy Carlberg",
+      },
+    };
+const projectOgImage = image ? new URL(image.src, siteBaseUrl) : undefined;
+---
+
+<Layout
+  title={`${title} | Projects | Andy Carlberg`}
+  description={description}
+  ogImage={projectOgImage}
+  schema={projectSchema}
+>
+  <article class="max-w-[720px] mx-auto px-6 pt-16 md:pt-24 pb-24">
+    <div class="mb-8">
+      <a
+        href="/projects"
+        class="inline-flex items-center gap-2 font-sans text-xs font-bold uppercase tracking-wider text-on-surface-variant hover:text-primary transition-colors"
+      >
+        <Icon name="lucide:arrow-left" class="size-4" />
+        All Projects
+      </a>
+    </div>
+
+    <header class="mb-8">
+      <div class="flex flex-wrap items-center gap-3 mb-6">
+        <span class="bg-secondary-container text-on-secondary-container px-3 py-1 font-sans text-xs font-bold uppercase tracking-wider rounded-full">
+          {statusLabel}
+        </span>
+        <span class="text-outline font-sans text-xs font-bold uppercase tracking-wider">
+          {stewardship} &middot; {role}
+        </span>
+      </div>
+
+      <div class="flex items-center gap-4 mb-6">
+        {logo && (
+          <Image
+            src={logo}
+            alt={`${title} logo`}
+            width={56}
+            height={56}
+            layout="none"
+            class="w-12 h-12 md:w-14 md:h-14 shrink-0 object-contain rounded-xl m-0"
+          />
+        )}
+        <h1 class="font-display text-4xl md:text-5xl lg:text-6xl text-on-surface leading-tight font-extrabold tracking-tight mt-0 mb-0">
+          {title}
+        </h1>
+      </div>
+
+      <p class="font-sans text-lg md:text-xl text-on-surface-variant leading-relaxed m-0">
+        {description}
+      </p>
+    </header>
+
+    <div class="py-6 border-y border-outline-variant mb-12 flex flex-col gap-5">
+      {stack.length > 0 && (
+        <div class="flex flex-wrap gap-2">
+          {stack.map((tech) => (
+            <span class="px-3 py-1 bg-surface-container-low border border-outline-variant text-on-surface-variant font-sans text-xs font-bold uppercase tracking-wider rounded-full">
+              {tech}
+            </span>
+          ))}
+        </div>
+      )}
+
+      <div class="flex flex-wrap gap-3">
+        {liveUrl && (
+          <a
+            href={liveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 bg-primary text-on-primary hover:bg-primary-container hover:text-on-primary-container px-5 py-2.5 rounded-lg font-sans text-sm font-bold transition-all active:scale-95"
+          >
+            <Icon name="lucide:external-link" class="size-4" />
+            Visit Live App
+          </a>
+        )}
+        <a
+          href={repoUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class:list={[
+            "inline-flex items-center gap-2 px-5 py-2.5 rounded-lg font-sans text-sm font-bold transition-all active:scale-95",
+            liveUrl
+              ? "border border-outline-variant text-on-surface hover:bg-surface-variant"
+              : "bg-primary text-on-primary hover:bg-primary-container hover:text-on-primary-container",
+          ]}
+        >
+          <Icon name="simple-icons:github" class="size-4" />
+          View on GitHub
+        </a>
+      </div>
+    </div>
+
+    {image && (
+      <figure class="mb-12 -mx-6 md:-mx-12">
+        <Image
+          src={image}
+          alt={imageAlt ?? `${title} interface preview`}
+          widths={[640, 1024, 1440]}
+          sizes="(max-width: 720px) 100vw, 816px"
+          class="w-full h-auto rounded-none md:rounded-xl border border-outline-variant shadow-sm"
+        />
+      </figure>
+    )}
+
+    <Prose>
+      <Content />
+    </Prose>
+
+    {matchedPosts.length > 0 && (
+      <section class="mt-16 pt-12 border-t border-outline-variant">
+        <h2 class="font-display text-2xl font-bold text-on-background mb-6 mt-0">
+          Related Writing
+        </h2>
+        <ul class="space-y-4 list-none p-0 m-0">
+          {matchedPosts.map((post) => (
+            <li>
+              <a
+                href={`/writing/${post.id}/`}
+                class="group flex items-center justify-between gap-4 p-4 rounded-xl bg-surface-container-low border border-outline-variant hover:border-primary transition-colors"
+              >
+                <span class="font-display font-bold text-on-background group-hover:text-primary transition-colors">
+                  {post.data.title}
+                </span>
+                <Icon name="lucide:arrow-right" class="size-4 shrink-0 text-primary group-hover:translate-x-1 transition-transform" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <div class="mt-16 pt-8 border-t border-outline-variant">
+      <a
+        href="/projects"
+        class="inline-flex items-center gap-2 font-sans text-xs font-bold uppercase tracking-wider text-on-surface-variant hover:text-primary transition-colors"
+      >
+        <Icon name="lucide:arrow-left" class="size-4" />
+        All Projects
+      </a>
+    </div>
+  </article>
+</Layout>

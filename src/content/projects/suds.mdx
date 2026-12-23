@@ -1,0 +1,61 @@
+---
+title: "SUDS"
+description: "A platform-agnostic, opinionated orchestrator for modern Drupal projects built to replace EOL Acquia BLT. Wires existing ecosystem tools together instead of scattering glue code across custom Composer scripts."
+role: "Primary Original Author"
+stewardship: "Bounteous OSS"
+status: "external-oss"
+icon: "lucide:box"
+logo: "../../assets/projects/suds-logo.svg"
+order: 2
+stack:
+  - "PHP"
+  - "Drupal"
+  - "Drush"
+  - "Composer"
+repoUrl: "https://github.com/Bounteous-Inc/suds"
+---
+
+SUDS (Sync. Update. Deploy. Suite.) is a spiritual successor to Acquia's BLT project, end-of-life as
+of the end of 2024. It provides an opinionated orchestration layer, independent of any platform, to
+streamline the syncing, updating, and deploying of Drupal sites. It exists to wire together the
+great management tools created in the Drupal and PHP communities and smooth over the idiosyncrasies
+of modern Drupal projects into a streamlined, orchestration-as-code approach.
+
+## The Gap Left by Acquia BLT
+
+This is an interesting full-circle moment for me as an architect. Working at The HON Company, I
+wanted a reusable tool that could simplify the management of a number of separate Drupal properties
+across the company and brands. I started developing my own in Phing (the same tool BLT initially
+used) before discovering Acquia BLT. When I moved to Bounteous, I brought this experience and became
+a *de facto* BLT expert, evangelizing the project and contributing significantly to its inclusion in
+most Bounteous Drupal projects.
+
+This personal journey made the announcement of its discontinuation surprising and disappointing.
+Acquia's team decided that BLT had been largely replaced by more modern tools like GrumPHP and
+Acquia-specific tools like their new Cloud Hooks implementation. I understand why the team may have
+seen it this way. BLT had been around a while with its early Phing implementation and the evolution
+to Robo. It had accrued a lot of cruft and had a lot of opinionated surface area to keep in sync
+with its peer dependencies. However, I personally disagree with the sentiment that it is no longer
+necessary. Many of the functions of BLT had been superseded but the wiring and orchestration of
+those tools had no obvious replacement. Most projects (including my own) started copy-pasting
+Composer scripts between projects (at least we *had* Composer scripts now).
+
+## Architecture and Evolving the Agentic Workflow
+
+For SUDS, I evolved my agentic development workflow to use the agent as an ideation sparring
+partner, notably in planning what ecosystem the tool was to be built in. SUDS was not actually my
+first attempt at replacing BLT. I'd tried a few times before but ended up bike-shedding across
+Composer, Drush, Robo, and other implementation options. I let my own excitement run away into scope
+creep. Discussing the needs, the target audience, and other problem domain aspects in AI sessions
+helped me zero in on my own opinions (I've likened this to Doctor House's interactions with his
+team in *House*).
+
+Thus, SUDS is implemented as a Drush plugin. It adds a new `suds` namespace to the `drush` CLI,
+adding commands that feel familiar to legacy BLT users and make sense to new users. Under the hood,
+it uses Drush's plumbing since a large amount of what SUDS needs to do is orchestrating Drush
+commands or interacting with surfaces for which Drush already has APIs. This became a natural
+follow-up from `composer-darn` and allowed me to evolve both my CLI design patterns and my agentic
+workflow. The agent was still treated as a junior developer but I was more willing to use it to
+*challenge* my own ideas and refine the approach. The result is a tool that does what BLT
+did best while letting the other tools like GrumPHP, `npm`, PHPUnit, etc. do what they do best,
+all while removing coupling to any specific platform.
