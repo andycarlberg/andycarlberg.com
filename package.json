@@ -51,7 +51,7 @@
     "astro-icon": "^1.2.0",
     "focus-trap": "^8.2.6",
     "geopattern": "^1.2.3",
-    "katex": "^0.19.1",
+    "katex": "^0.19.2",
     "reading-time": "^1.5.0",
     "rehype-katex": "^7.0.1",
     "rehype-wrap-all": "^1.1.0",
